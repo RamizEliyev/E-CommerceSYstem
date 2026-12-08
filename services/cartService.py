@@ -17,6 +17,7 @@ class CartService:
                 return cart
 
         new_cart = {
+            "id" : customer_id,
             "customer_id": customer_id,
             "items": []
         }
