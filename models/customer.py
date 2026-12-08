@@ -1,21 +1,12 @@
-from admin import Admin
-from user import User
+from models.user import User
+
 
 class Customer(User):
-    def __init__(self, id, name, surname, email, password, role, createdAt):
-        super().__init__(id, name, surname, email, password, role, createdAt)
 
-    def viewProducts():
-        pass
+    def __init__(self, id, name, surname, email, password):
+        super().__init__(id, name, surname, email, password)
 
-    def searchProducts():
-        pass
+        self.cart = None
 
-    def addToCart():
-        pass
-
-    def removeFromCard():
-        pass
-
-    def checkOut
-    pass
+    def get_dashboard(self):
+        return "Customer Dashboard"

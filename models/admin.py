@@ -1,22 +1,10 @@
-from user import User
+from models.user import User
+
 
 class Admin(User):
-    def __init__(self, id, name, surname, email, password, role, createdAt):
-        super().__init__(id, name, surname, email, password, role, createdAt)
 
+    def __init__(self, id, name, surname, email, password):
+        super().__init__(id, name, surname, email, password, role="admin")
 
-    def addProduct():
-        pass
-
-    def updateProduct():
-        pass
-
-    def deleteProduct():
-        pass
-
-    def manageOrders():
-        pass
-
-    def manageUsers():
-        pass
-    
+    def get_dashboard(self):
+        return "Admin Dashboard"
