@@ -1,24 +1,42 @@
+
 import hashlib
 import secrets
 
-from repositories.jsonRepo import JsonRepo
-
-
-
+from repositories.jsonRepo import JsonRepository
 
 
 class AuthService:
 
     def __init__(self):
-        self.users = JsonRepo("database/users.json")
+        self.users = JsonRepository("database/users.json")
 
     def register(self, name, surname, email, password):
+
+        if not name or not surname or not email:
+            print("Bütün xanalari doldurun!")
+            return False
+
+        if len(password) < 8:
+            print("Parol ən azi 8 simvol olmalidir!")
+            return False
+
+        if not any(char.isupper() for char in password):
+            print("Parolda böyük hərf olmalidir!")
+            return False
+
+        if not any(char.islower() for char in password):
+            print("Parolda kiçik hərf olmalidir!")
+            return False
+
+        if not any(char.isdigit() for char in password):
+            print("Parolda rəqəm olmalidir!")
+            return False
 
         users = self.users.get_all()
 
         for user in users:
             if user["email"] == email:
-                print("Bu email artıq qeydiyyatdan keçib!")
+                print("Bu email artiq qeydiyyatdan keçib!")
                 return False
 
         salt = secrets.token_hex(16)
