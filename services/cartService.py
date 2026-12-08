@@ -1,4 +1,3 @@
-
 from repositories.jsonRepo import JsonRepository
 
 
@@ -13,11 +12,11 @@ class CartService:
         carts = self.carts.get_all()
 
         for cart in carts:
-            if cart["customer_id"] == customer_id:
+            if str(cart["customer_id"]) == str(customer_id):
                 return cart
 
         new_cart = {
-            "id" : customer_id,
+            "id": customer_id,
             "customer_id": customer_id,
             "items": []
         }
@@ -37,20 +36,23 @@ class CartService:
             print("Məhsul tapilmadi!")
             return False
 
-        cart = self.get_cart(customer_id)
-
         if product["stock"] < quantity:
             print("Anbarda kifayət qədər məhsul yoxdur!")
             return False
 
+        cart = self.get_cart(customer_id)
+
         for item in cart["items"]:
-            if item["product_id"] == product_id:
+            if str(item["product_id"]) == str(product_id):
+
                 if item["quantity"] + quantity > product["stock"]:
                     print("Anbarda kifayət qədər məhsul yoxdur!")
                     return False
 
                 item["quantity"] += quantity
+
                 self.carts.update(customer_id, cart)
+
                 print("Məhsulun sayi artirildi!")
                 return True
 
@@ -60,6 +62,7 @@ class CartService:
         })
 
         self.carts.update(customer_id, cart)
+
         print("Məhsul səbətə əlavə edildi!")
         return True
 
@@ -68,9 +71,12 @@ class CartService:
         cart = self.get_cart(customer_id)
 
         for item in cart["items"]:
-            if item["product_id"] == product_id:
+            if str(item["product_id"]) == str(product_id):
+
                 cart["items"].remove(item)
+
                 self.carts.update(customer_id, cart)
+
                 print("Məhsul səbətdən silindi!")
                 return True
 
