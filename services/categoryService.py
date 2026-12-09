@@ -1,4 +1,5 @@
 from repositories.jsonRepo import JsonRepository
+from utils.helpers import generate_id
 
 
 class CategoryService:
@@ -8,16 +9,20 @@ class CategoryService:
 
     def add_category(self, name, description):
 
+        if not name.strip():
+            print("Kateqoriya adi boş ola bilməz!")
+            return False
+
         categories = self.categories.get_all()
 
         for category in categories:
-            if category["name"].lower() == name.lower():
+            if category["name"].lower() == name.strip().lower():
                 print("Bu kateqoriya artiq mövcuddur!")
                 return False
 
         new_category = {
-            "id": len(categories) + 1,
-            "name": name,
+            "id": generate_id(categories),
+            "name": name.strip(),
             "description": description
         }
 
