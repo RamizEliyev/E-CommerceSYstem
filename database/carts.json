@@ -3,5 +3,10 @@
         "id": 2,
         "customer_id": 2,
         "items": []
+    },
+    {
+        "id": 3,
+        "customer_id": 3,
+        "items": []
     }
 ]
