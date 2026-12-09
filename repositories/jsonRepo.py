@@ -26,12 +26,12 @@ class JsonRepository:
                 data = json.loads(content)
 
                 if not isinstance(data, list):
-                    raise ValueError("JSON məlumatı siyahı formatında olmalıdır!")
+                    raise ValueError("JSON məlumati siyahi formatinda olmalidir!")
 
                 return data
 
             except json.JSONDecodeError:
-                raise ValueError("JSON faylında məlumat formatı yanlışdır!")
+                raise ValueError("JSON faylinda məlumat formati yanlişdir!")
 
     def write(self, data):
 
