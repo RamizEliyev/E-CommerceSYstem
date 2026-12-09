@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "name": "Telefon",
+        "description": "Smartfon",
+        "price": 1200,
+        "stock": 10,
+        "category_id": 1
+    },
+    {
+        "id": 2,
+        "name": "Noutbuk",
+        "description": "Laptop",
+        "price": 2200,
+        "stock": 5,
+        "category_id": 1
+    },
+    {
+        "id": 3,
+        "name": "Qulaqliq",
+        "description": "Bluetooth qulaqliq",
+        "price": 100,
+        "stock": 20,
+        "category_id": 1
+    },
+    {
+        "id": 4,
+        "name": "Monitor",
+        "description": "Komputer monitoru",
+        "price": 450,
+        "stock": 8,
+        "category_id": 1
+    },
+    {
+        "id": 5,
+        "name": "Klaviatura",
+        "description": "Mexaniki klaviatura",
+        "price": 80,
+        "stock": 15,
+        "category_id": 1
+    },
+    {
+        "id": 6,
+        "name": "Köynək",
+        "description": "Kişi köynəyi",
+        "price": 35,
+        "stock": 20,
+        "category_id": 2
+    },
+    {
+        "id": 7,
+        "name": "Şalvar",
+        "description": "Gündəlik şalvar",
+        "price": 60,
+        "stock": 15,
+        "category_id": 2
+    },
+    {
+        "id": 8,
+        "name": "Gödəkçə",
+        "description": "Qiş gödəkçəsi",
+        "price": 150,
+        "stock": 8,
+        "category_id": 2
+    },
+    {
+        "id": 9,
+        "name": "Python kitabi",
+        "description": "Python proqramlasdirma",
+        "price": 40,
+        "stock": 12,
+        "category_id": 3
+    },
+    {
+        "id": 10,
+        "name": "Alqoritmlər",
+        "description": "Alqoritmlər kitabi",
+        "price": 30,
+        "stock": 10,
+        "category_id": 3
+    },
+    {
+        "id": 11,
+        "name": "Masa lampasi",
+        "description": "LED lampa",
+        "price": 25,
+        "stock": 15,
+        "category_id": 4
+    },
+    {
+        "id": 12,
+        "name": "Stul",
+        "description": "Ofis stulu",
+        "price": 180,
+        "stock": 6,
+        "category_id": 4
+    },
+    {
+        "id": 13,
+        "name": "Saat",
+        "description": "Qol saati",
+        "price": 90,
+        "stock": 10,
+        "category_id": 5
+    },
+    {
+        "id": 14,
+        "name": "Çanta",
+        "description": "Gündəlik çanta",
+        "price": 70,
+        "stock": 12,
+        "category_id": 5
+    },
+    {
+        "id": 15,
+        "name": "Eynək",
+        "description": "Günəş eynəyi",
+        "price": 55,
+        "stock": 9,
+        "category_id": 5
+    }
+]

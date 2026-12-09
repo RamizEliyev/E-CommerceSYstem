@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "name": "Elektronika",
+        "description": "Elektronika məhsullari"
+    },
+    {
+        "id": 2,
+        "name": "Geyim",
+        "description": "Geyim məhsullari"
+    },
+    {
+        "id": 3,
+        "name": "Kitab",
+        "description": "Kitablar"
+    },
+    {
+        "id": 4,
+        "name": "Ev əşyalari",
+        "description": "Ev üçün məhsullar"
+    },
+    {
+        "id": 5,
+        "name": "Aksesuar",
+        "description": "Müxtəlif aksesuarlar"
+    }
+]
