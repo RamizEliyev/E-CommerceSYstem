@@ -1,4 +1,3 @@
-
 from repositories.jsonRepo import JsonRepository
 
 
@@ -36,7 +35,7 @@ class UserService:
             print("Admin hesabini bloklamaq olmaz!")
             return False
 
-        if user["is_blocked"]:
+        if user.get("is_blocked", False):
             print("Bu istifadəçi artiq bloklanib!")
             return False
 
@@ -54,10 +53,10 @@ class UserService:
         user = self.users.get_by_id(user_id)
 
         if user is None:
-            print("İstifadəçi tapimadi!")
+            print("İstifadəçi tapilmadi!")
             return False
 
-        if not user["is_blocked"]:
+        if not user.get("is_blocked", False):
             print("Bu istifadəçi bloklanmayib!")
             return False
 
@@ -66,7 +65,7 @@ class UserService:
         })
 
         if result:
-            print("İstifadəçinin blokdan çixarilmasi uğurludur!")
+            print("İstifadəçi blokdan çixarildi!")
 
         return result
 
