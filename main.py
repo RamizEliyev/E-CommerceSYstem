@@ -262,8 +262,8 @@ def admin_panel(user):
 
             if order_id is None:
                 continue
+            print("Statuslar: Gözləyir, Təsdiqləndi, Göndərildi, Tamamlandi")
 
-            print("Statuslar: Gözləyir, Təsdiqləndi, Göndərildi, Tamamlandi, Ləğv edildi")
             status = input("Yeni status: ")
 
             order_service.update_order_status(order_id, status)
