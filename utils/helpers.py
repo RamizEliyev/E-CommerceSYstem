@@ -10,6 +10,7 @@ def generate_id(items):
 
 
 def show_message(message):
+
     print("\n" + "=" * 40)
     print(message)
     print("=" * 40)
@@ -22,9 +23,10 @@ def show_products(products):
         return
 
     for product in products:
+
         print("-" * 30)
         print("ID:", product["id"])
         print("Ad:", product["name"])
         print("Qiymət:", product["price"])
         print("Anbar sayi:", product["stock"])
-        print("Təsvir:", product["description"])
+        print("Təsvir:", product.get("description", "Təsvir yoxdur"))
