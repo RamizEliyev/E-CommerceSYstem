@@ -1,66 +1,34 @@
-class EcommerceError(Exception):
-    """Sistemin bütün xüsusi xətalari üçün əsas baza class."""
+class ECommerceException(Exception):
+    pass
 
 
-class ValidationError(EcommerceError):
-    """Daxil edilən məlumat qaydalara uyğun gəlmədikdə atilir."""
+class UserNotFoundError(ECommerceException):
+    pass
 
 
-class AuthorizationError(EcommerceError):
-    """İstifadəçinin bu əməliyyat üçün icazəsi/rolu olmadiqda atilir."""
+class InvalidEmailError(ECommerceException):
+    pass
 
 
-class UserNotFoundError(EcommerceError):
-    """İstifadəçi tapilmadiqda atilir."""
+class InvalidPasswordError(ECommerceException):
+    pass
 
 
-class DuplicateEmailError(EcommerceError):
-    """Artiq mövcud olan email ilə qeydiyyat cəhdində atilir."""
+class ProductNotFoundError(ECommerceException):
+    pass
 
 
-class InvalidCredentialsError(EcommerceError):
-    """Email və ya şifrə yanliş olduqda atilir."""
+class InsufficientStockError(ECommerceException):
+    pass
 
 
-class BlockedUserError(EcommerceError):
-    """Bloklanmiş istifadəçi login olmağa çalişdiqda atilir."""
+class EmptyCartError(ECommerceException):
+    pass
 
 
-class CategoryNotFoundError(EcommerceError):
-    """Kateqoriya tapilmadiqda atilir."""
+class OrderNotFoundError(ECommerceException):
+    pass
 
 
-class DuplicateCategoryError(EcommerceError):
-    """Eyni adli kateqoriya təkrar yaradildiqda atilir."""
-
-
-class CategoryHasProductsError(EcommerceError):
-    """İçində məhsul olan kateqoriya silinməyə çalişildiqda atilir."""
-
-
-class ProductNotFoundError(EcommerceError):
-    """Məhsul tapilmadiqda atilir."""
-
-
-class InsufficientStockError(EcommerceError):
-    """Məhsulun stok sayi tələb olunan miqdardan az olduqda atilir."""
-
-
-class EmptyCartError(EcommerceError):
-    """Səbət boş olduğu halda checkout edildikdə atilir."""
-
-
-class CartItemNotFoundError(EcommerceError):
-    """Səbətdə göstərilən məhsul olmadiqda atilir."""
-
-
-class OrderNotFoundError(EcommerceError):
-    """Sifariş tapilmadiqda atilir."""
-
-
-class InvalidOrderStatusTransitionError(EcommerceError):
-    """Sifariş statusunun icazəsiz dəyişdirilməsinə cəhd edildikdə atilir."""
-
-
-class DatabaseError(EcommerceError):
-    """JSON fayl oxuma/yazma və ya format pozuntusu zamani atilir."""
+class PermissionDeniedError(ECommerceException):
+    pass
