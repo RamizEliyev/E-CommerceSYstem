@@ -14,17 +14,17 @@ class Validator:
     @staticmethod
     def validate_email(email):
 
+        if not email:
+            return False
+
         pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
 
-        if re.match(pattern, email):
-            return True
-
-        return False
+        return re.match(pattern, email.strip()) is not None
 
     @staticmethod
     def validate_password(password):
 
-        if len(password) < 8:
+        if not password or len(password) < 8:
             return False
 
         if not any(char.isupper() for char in password):
@@ -61,3 +61,6 @@ class Validator:
             return int(quantity) > 0
         except (ValueError, TypeError):
             return False
+
+
+
