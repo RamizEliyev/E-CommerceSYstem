@@ -1,5 +1,5 @@
-
 from repositories.jsonRepo import JsonRepository
+from utils.helpers import generate_id
 
 
 class ProductService:
@@ -8,6 +8,10 @@ class ProductService:
         self.products = JsonRepository("database/products.json")
 
     def add_product(self, name, description, price, stock, category_id):
+
+        if not name.strip():
+            print("Məhsulun adi boş ola bilməz!")
+            return False
 
         if price <= 0:
             print("Qiymət 0-dan böyük olmalidir!")
@@ -20,8 +24,8 @@ class ProductService:
         products = self.products.get_all()
 
         new_product = {
-            "id": len(products) + 1,
-            "name": name,
+            "id": generate_id(products),
+            "name": name.strip(),
             "description": description,
             "price": price,
             "stock": stock,
