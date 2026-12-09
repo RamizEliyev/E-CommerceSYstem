@@ -1,6 +1,8 @@
+
 from datetime import datetime
 
 from repositories.jsonRepo import JsonRepository
+from utils.helpers import generate_id
 
 
 class OrderService:
@@ -68,7 +70,7 @@ class OrderService:
         orders = self.orders.get_all()
 
         new_order = {
-            "id": len(orders) + 1,
+            "id": generate_id(orders),
             "customer_id": customer_id,
             "items": order_items,
             "total": total,
@@ -81,7 +83,7 @@ class OrderService:
         cart["items"] = []
         self.carts.update(customer_id, cart)
 
-        print("Sifariş uğurla yaradildi!")
+        print("Sifariş uğurla yaradıldı!")
         print("Ümumi məbləğ:", total)
 
         return new_order
@@ -106,12 +108,21 @@ class OrderService:
             "Gözləyir",
             "Təsdiqləndi",
             "Göndərildi",
-            "Tamamlandi",
-            "Ləğv edildi"
+            "Tamamlandi"
         ]
 
         if new_status not in allowed_statuses:
             print("Yanliş sifariş statusu!")
+            return False
+
+        order = self.orders.get_by_id(order_id)
+
+        if order is None:
+            print("Sifariş tapilmadi!")
+            return False
+
+        if order["status"] == "Ləğv edildi":
+            print("Ləğv edilmiş sifarişin statusu dəyişdirilə bilməz!")
             return False
 
         result = self.orders.update(order_id, {
@@ -120,8 +131,6 @@ class OrderService:
 
         if result:
             print("Sifariş statusu yeniləndi!")
-        else:
-            print("Sifariş tapilmadi!")
 
         return result
 
