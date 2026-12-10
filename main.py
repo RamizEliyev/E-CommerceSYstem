@@ -1,4 +1,3 @@
-
 from repositories.jsonRepo import JsonRepository
 
 from services.authService import AuthService
@@ -68,21 +67,21 @@ def admin_panel(user):
             show_products(product_service.get_all_products())
 
         elif choice == "2":
-            name = input("Məhsulun adı: ")
+            name = input("Məhsulun adi: ")
             description = input("Təsviri: ")
 
             try:
                 price = float(input("Qiyməti: "))
-                stock = int(input("Anbar sayı: "))
+                stock = int(input("Anbar sayi: "))
                 category_id = int(input("Kateqoriya ID: "))
             except ValueError:
-                show_error("Qiymət, say və ID rəqəm olmalıdır!")
+                show_error("Qiymət, say və ID rəqəm olmalidir!")
                 continue
 
             categories = category_service.get_all_categories()
 
             if not any(str(c["id"]) == str(category_id) for c in categories):
-                show_error("Kateqoriya tapılmadı!")
+                show_error("Kateqoriya tapilmadi!")
                 continue
 
             product_service.add_product(

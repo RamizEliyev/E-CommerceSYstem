@@ -31,5 +31,16 @@
         "role": "customer",
         "is_blocked": false,
         "created_at": "2026-12-09"
+    },
+    {
+        "id": 4,
+        "name": "Ramiz",
+        "surname": "Eliyev",
+        "email": "r989@gmail.com",
+        "password": "3d741ebea9a2e2724141febd1358c692451ac50bb70d18b5900a0b8e85cd79f3",
+        "salt": "4d46a4a7449990780ae37086ae7dcba7",
+        "role": "customer",
+        "is_blocked": false,
+        "created_at": "2026-12-10"
     }
 ]

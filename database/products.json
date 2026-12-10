@@ -4,7 +4,7 @@
         "name": "Telefon",
         "description": "Smartfon",
         "price": 1200,
-        "stock": 10,
+        "stock": 6,
         "category_id": 1
     },
     {
@@ -118,5 +118,21 @@
         "price": 55,
         "stock": 9,
         "category_id": 5
+    },
+    {
+        "id": 16,
+        "name": "Alma",
+        "description": "Meyve",
+        "price": 1.0,
+        "stock": 4,
+        "category_id": 1
+    },
+    {
+        "id": 17,
+        "name": "Fen",
+        "description": "Sac quruducu",
+        "price": 10.0,
+        "stock": 5,
+        "category_id": 1
     }
 ]
